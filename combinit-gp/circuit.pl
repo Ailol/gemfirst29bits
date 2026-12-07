@@ -53,3 +53,80 @@
 };
 
 .tensorik[=](h,p,t) { yield (h,p,t); };
+
+.word32.pack[=](weights,frame,witness) {
+    require len(weights)==26 & len(frame)==3 & len(witness)==3;
+    require signed_nibbles(weights) & boolean_vector(frame) & boolean_vector(witness);
+    yield pack_unsigned_lsb(concat(map_positive(weights),frame,witness),32);
+};
+
+.pbit.anchor[=](weights,witness) { yield (15,weights[15],witness); };
+
+.kompaktion.svd[=](A,k) {
+    require real_matrix(A) & 0 <= k & k <= min(rows(A),cols(A));
+    (U,S,Vt) = svd(A);
+    yield U[:,0:k]*diag(S[0:k])*Vt[0:k,:];
+};
+
+.kompaktion.fidelity[=](base,retained) {
+    require frobenius(base)>0;
+    yield 1-frobenius(base-retained)/frobenius(base);
+};
+
+.mikro.matrix_candidate[=](W,state,signal,halo) {
+    require spectral_norm(W)<1;
+    yield tanh(W*state+0.5*signal+0.3*halo);
+};
+
+.mikro.bounded_delta[=](candidate,state,lambda,limit) {
+    require lambda>=0 & limit>0;
+    r = candidate-state;
+    a = 1/(1+lambda*l2(r));
+    yield clip_l2(a*r,limit);
+};
+
+.phase.cordic_step[=](x,y,i,sigma) {
+    require integer(i) & i>=0 & abs(sigma)==1;
+    yield (x-sigma*y*2^(-i),y+sigma*x*2^(-i));
+};
+
+.phase.cordic_angle[=](theta,i,sigma) {
+    yield theta-sigma*atan(2^(-i));
+};
+
+.phase.cordic_gain[=](k) {
+    yield product_inverse_sqrt_one_plus_pow2(k);
+};
+
+.phase.real_matrix[=](a,b) { yield ((a,-b),(b,a)); };
+.phase.real_conjugate[=](a,b) { yield (a,-b); };
+.phase.real_inverse[=](a,b) {
+    require a*a+b*b>0;
+    yield (a/(a*a+b*b),-b/(a*a+b*b));
+};
+
+.phase.qr[=](A) {
+    require real_matrix(A);
+    yield givens_qr(A);
+};
+
+.phase.qr_iteration[=](A) {
+    require real_square_matrix(A);
+    (Q,R)=givens_qr(A);
+    yield R*Q;
+};
+
+.phibre.direct_sum[=](A,B) { yield block_diag(A,B); };
+.phibre.tensor[=](A,B) { yield kronecker(A,B); };
+.phibre.discrete_distance[=](a,b) { yield popcount(a^b); };
+
+.grammar.couple[=](selected,returned_event,F) {
+    require compatible(selected,returned_event,F);
+    yield (selected^returned_event)&F;
+};
+
+.grammar.fire[~](event,signal) {
+    require independent_admission(event) & verified_binding(event,signal);
+    require qualified_rising_edge(signal) & fresh_event(event);
+    yield event;
+};
