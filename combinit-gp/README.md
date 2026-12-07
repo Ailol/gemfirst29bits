@@ -1,0 +1,9 @@
+# Pheds · Combinit [≡]
+
+29 register pairs: 26 original letters and the three structural frame slots from Gem's witness definition, not new human attributes. Three quarterly witnesses occupy bits 29–31 of the separate packed word. Each register's combinit-gp folder contains one PL and one QL declaration. Existing Gemini files remain untouched.
+
+Sources: Gemini [pbit-witness](../p'bit/gemini/pbit-witness.pl); Claude [hbit](https://github.com/Ailol/ql/blob/cde031cd771df6eb7166950043034cfe07e6802b/.bit/hbit.pl), [phase](https://github.com/Ailol/ql/blob/cde031cd771df6eb7166950043034cfe07e6802b/.bit/phase.qir), [grammar](https://github.com/Ailol/ql/blob/cde031cd771df6eb7166950043034cfe07e6802b/platonik/grammar.pl), [masked supercell](https://github.com/Ailol/ql/blob/cde031cd771df6eb7166950043034cfe07e6802b/verify/supercell.py); GPT combined circuit, Gaussian, rational attenuation and domain separation; Gem's numerical models supplied in conversation.
+
+GF(2) addition is XOR, not OR; real rotation uses arithmetic and hypot. GF(2) pairs are not automatically invertible, and direct sums are not tensor products. The proposed real Givens primitive is not a complete QR implementation. Do not interpret balance or witness bits as biological measurements. Aggregate excursion is not a reversible residual: retain the ordered weights. Biochain reachability is a computational model only. The public repo contains project-authored declarations; no private datasets or credentials.
+
+Declarations specify interfaces, not an implemented native PL/QL runtime. Helpers such as reachable, encode, and ordered_fold require implementations. The common scalar relay model is not a physical circuit or real distributed transport. Source formulas not reproduced in the circuit (including full CORDIC, QR cascade, SVD and original matrix-valued halo chain) remain references, not claimed implementations.
